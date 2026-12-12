@@ -54,6 +54,50 @@ JSON;
         $this->assertJsonStringEqualsJsonString($expect, $body, $body);
     }
 
+    public function testAuthorizationCodeGrantPublicClient()
+    {
+        $response = $this->callPublicEndpoint(array(
+            'grant_type'    => 'authorization_code',
+            'code'          => 'SplxlOBeZQQYbYS6WxSbIA',
+            'client_id'     => 's6BhdRkqt3',
+            'code_verifier' => 'dBjftJeZ4CVP-mB92K27uhbUJU1p1r_wW1gFWFOEjXk',
+        ));
+
+        $body = (string) $response->getBody();
+
+        $this->assertEquals(200, $response->getStatusCode(), $body);
+        $this->assertEquals('2YotnFZFEjr1zCsicMWpAA', json_decode($body)->access_token ?? null, $body);
+    }
+
+    public function testAuthorizationCodeGrantPublicClientInvalidCodeVerifier()
+    {
+        $response = $this->callPublicEndpoint(array(
+            'grant_type'    => 'authorization_code',
+            'code'          => 'SplxlOBeZQQYbYS6WxSbIA',
+            'client_id'     => 's6BhdRkqt3',
+            'code_verifier' => 'foo',
+        ));
+
+        $body = (string) $response->getBody();
+
+        $this->assertEquals(400, $response->getStatusCode(), $body);
+        $this->assertEquals('invalid_grant', json_decode($body)->error ?? null, $body);
+    }
+
+    public function testAuthorizationCodeGrantPublicClientWithoutCodeVerifier()
+    {
+        $response = $this->callPublicEndpoint(array(
+            'grant_type' => 'authorization_code',
+            'code'       => 'SplxlOBeZQQYbYS6WxSbIA',
+            'client_id'  => 's6BhdRkqt3',
+        ));
+
+        $body = (string) $response->getBody();
+
+        $this->assertEquals(400, $response->getStatusCode(), $body);
+        $this->assertEquals('invalid_request', json_decode($body)->error ?? null, $body);
+    }
+
     public function testClientCredentialsGrant()
     {
         $response = $this->callEndpoint('foo', 'bar', array(
@@ -152,6 +196,15 @@ JSON;
         $headers = [
             'Authorization' => 'Basic ' . base64_encode($clientId . ':' . $clientSecret),
             'Content-Type'  => 'application/x-www-form-urlencoded'
+        ];
+
+        return $this->sendRequest('/authorization/token', 'POST', $headers, http_build_query($params, '', '&'));
+    }
+
+    protected function callPublicEndpoint(array $params)
+    {
+        $headers = [
+            'Content-Type' => 'application/x-www-form-urlencoded'
         ];
 
         return $this->sendRequest('/authorization/token', 'POST', $headers, http_build_query($params, '', '&'));

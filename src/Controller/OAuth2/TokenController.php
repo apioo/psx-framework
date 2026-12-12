@@ -122,6 +122,10 @@ class TokenController extends ControllerAbstract
 
             if (!empty($clientId) && !empty($clientSecret)) {
                 $credentials = new Credentials($clientId, $clientSecret);
+            } elseif (!empty($clientId) && !empty($grant->getCodeVerifier())) {
+                // a public client has no secret and proves possession of the code with PKCE, the grant type must verify
+                // the code verifier and that the client is actually a public client
+                $credentials = new Credentials($clientId, '');
             }
         }
 

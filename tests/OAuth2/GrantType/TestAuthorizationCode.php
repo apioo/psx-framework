@@ -23,6 +23,7 @@ namespace PSX\Framework\Tests\OAuth2\GrantType;
 use PSX\Framework\OAuth2\Credentials;
 use PSX\Framework\OAuth2\GrantType\AuthorizationCodeAbstract;
 use PSX\OAuth2\AccessToken;
+use PSX\OAuth2\Exception\InvalidGrantException;
 use PSX\OAuth2\Grant\AuthorizationCode;
 
 /**
@@ -36,6 +37,11 @@ class TestAuthorizationCode extends AuthorizationCodeAbstract
 {
     protected function generate(Credentials $credentials, AuthorizationCode $grant): AccessToken
     {
+        $codeVerifier = $grant->getCodeVerifier();
+        if ($codeVerifier !== null && $codeVerifier !== 'dBjftJeZ4CVP-mB92K27uhbUJU1p1r_wW1gFWFOEjXk') {
+            throw new InvalidGrantException('Provided an invalid code verifier');
+        }
+
         return new AccessToken(
             '2YotnFZFEjr1zCsicMWpAA',
             'example',
