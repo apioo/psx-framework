@@ -20,6 +20,7 @@
 
 namespace PSX\Framework\Tests\Loader;
 
+use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
 use PSX\Framework\Loader\PathMatcher;
 
@@ -52,6 +53,30 @@ class PathMatcherTest extends TestCase
         $this->assertMatchTrue('/file/foo', '/file/*files');
         $this->assertMatchTrue('/file/foo/bar', '/file/*files');
         $this->assertMatchTrue('/file/foo/bar/foo.html', '/file/*files');
+    }
+
+    #[DataProvider('wildcardProvider')]
+    public function testMatchWildcardParameter(string $srcPath, string $expected)
+    {
+        $parameters = [];
+        $pathMatcher = new PathMatcher($srcPath);
+
+        $this->assertTrue($pathMatcher->match('/panico/*path', $parameters));
+        $this->assertSame($expected, $parameters['path']);
+    }
+
+    public static function wildcardProvider(): array
+    {
+        return [
+            ['/panico/usuario.php', 'usuario.php'],
+            ['/panico/mock/config.php', 'mock/config.php'],
+            ['/panico/posiciones/index.php', 'posiciones/index.php'],
+            ['/panico/index.php', 'index.php'],
+            ['/panico/index.php/posiciones', 'index.php/posiciones'],
+            ['/panico/posiciones/index%2Ephp', 'posiciones/index%2Ephp'],
+            // a trailing slash is not part of the parameter
+            ['/panico/posiciones/', 'posiciones'],
+        ];
     }
 
     protected function assertMatchTrue($srcPath, $destPath)
