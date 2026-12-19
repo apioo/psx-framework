@@ -25,6 +25,7 @@
     "monolog/monolog": "^2.3|^3.0",
     "psx/api": "^8.0",
     "psx/data": "^8.0",
+    "psx/datetime": "^3.2",
     "psx/engine": "^2.0",
     "psx/http": "^4.0",
     "psx/json": "^3.0",

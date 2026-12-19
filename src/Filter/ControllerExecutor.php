@@ -30,6 +30,7 @@ use PSX\DateTime\Exception\InvalidFormatException;
 use PSX\DateTime\LocalDate;
 use PSX\DateTime\LocalDateTime;
 use PSX\DateTime\LocalTime;
+use PSX\DateTime\OffsetDateTime;
 use PSX\Framework\Controller\MiddlewareInterface;
 use PSX\Framework\Http\RequestReader;
 use PSX\Framework\Http\ResponseWriter;
@@ -121,13 +122,13 @@ class ControllerExecutor implements FilterInterface
             $argument = $operation->getArguments()->get($realName);
             if ($argument->getIn() === 'path') {
                 $value = $this->context->getParameter($realName);
-                $result[$parameterName] = $this->castToType($argument->getSchema(), $value);
+                $result[$parameterName] = $this->castToType($argument->getSchema(), $value, $parameterName);
             } elseif ($argument->getIn() === 'header') {
                 $value = $request->getHeader($realName);
-                $result[$parameterName] = $this->castToType($argument->getSchema(), $value);
+                $result[$parameterName] = $this->castToType($argument->getSchema(), $value, $parameterName);
             } elseif ($argument->getIn() === 'query') {
                 $value = $request->getUri()->getParameter($realName);
-                $result[$parameterName] = $this->castToType($argument->getSchema(), $value);
+                $result[$parameterName] = $this->castToType($argument->getSchema(), $value, $parameterName);
             } elseif ($argument->getIn() === 'body') {
                 $result[$parameterName] = $this->parseRequest($argument->getSchema(), $request, $definitions);
             }
@@ -139,7 +140,7 @@ class ControllerExecutor implements FilterInterface
     /**
      * @throws InvalidFormatException
      */
-    private function castToType(PropertyTypeAbstract $type, mixed $value): mixed
+    private function castToType(PropertyTypeAbstract $type, mixed $value, string $parameterName): mixed
     {
         if ($value === null) {
             return null;
@@ -148,7 +149,7 @@ class ControllerExecutor implements FilterInterface
         if ($type instanceof StringPropertyType) {
             return match ($type->getFormat()) {
                 Format::DATE => LocalDate::parse($value),
-                Format::DATETIME => LocalDateTime::parse($value),
+                Format::DATETIME => $this->parseDateTime($value, $parameterName),
                 Format::TIME => LocalTime::parse($value),
                 default => (string) $value,
             };
@@ -163,6 +164,23 @@ class ControllerExecutor implements FilterInterface
         }
 
         return $value;
+    }
+
+    /**
+     * Controllers which still use a LocalDateTime argument receive a LocalDateTime
+     *
+     * @throws InvalidFormatException
+     */
+    private function parseDateTime(string $value, string $parameterName): OffsetDateTime|LocalDateTime
+    {
+        foreach ((new \ReflectionMethod($this->controller, $this->methodName))->getParameters() as $parameter) {
+            $type = $parameter->getType();
+            if ($parameter->getName() === $parameterName && $type instanceof \ReflectionNamedType && $type->getName() === LocalDateTime::class) {
+                return LocalDateTime::parse($value);
+            }
+        }
+
+        return OffsetDateTime::parse($value);
     }
 
     private function parseRequest(PropertyTypeAbstract|ContentType $type, RequestInterface $request, DefinitionsInterface $definitions): mixed
