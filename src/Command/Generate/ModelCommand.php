@@ -77,7 +77,7 @@ class ModelCommand extends Command
         }
 
         $config = new Config();
-        $config->put(Config::NAMESPACE, 'App\\Model');
+        $config->put(Config::NAMESPACE_NAME, 'App\\Model');
 
         $mapping = $this->getMapping($input->getOption('mapping'));
         if ($mapping !== null) {

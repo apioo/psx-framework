@@ -30,7 +30,7 @@
     "psx/http": "^4.0",
     "psx/json": "^3.0",
     "psx/oauth2": "^4.1.1",
-    "psx/schema": "^8.0",
+    "psx/schema": "^8.1",
     "psx/sql": "^4.0",
     "psx/uri": "^3.0",
     "psx/validate": "^2.0",

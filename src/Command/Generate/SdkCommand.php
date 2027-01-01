@@ -160,7 +160,7 @@ class SdkCommand extends Command
         $namespace = $input->getOption('namespace');
         $config = new Config();
         if (!empty($namespace)) {
-            $config->put(Config::NAMESPACE, $namespace);
+            $config->put(Config::NAMESPACE_NAME, $namespace);
         }
 
         return $config;
