@@ -23,7 +23,7 @@
     "psr/container": "^1.0|^2.0",
     "doctrine/migrations": "^3.6",
     "monolog/monolog": "^2.3|^3.0",
-    "psx/api": "^8.0",
+    "psx/api": "^8.1",
     "psx/data": "^8.0",
     "psx/datetime": "^3.2",
     "psx/engine": "^2.0",
