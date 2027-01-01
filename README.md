@@ -23,6 +23,7 @@ This overview shows all PSX related composer dependencies and the build status:
 | [psx/nested](https://github.com/apioo/psx-nested)           | ![Status](https://github.com/apioo/psx-nested/actions/workflows/ci.yml/badge.svg)      |
 | [psx/oauth2](https://github.com/apioo/psx-oauth2)           | ![Status](https://github.com/apioo/psx-oauth2/actions/workflows/ci.yml/badge.svg)      |
 | [psx/openapi](https://github.com/apioo/psx-openapi)         | ![Status](https://github.com/apioo/psx-openapi/actions/workflows/ci.yml/badge.svg)     |
+| [psx/openrpc](https://github.com/apioo/psx-openrpc)         | ![Status](https://github.com/apioo/psx-openrpc/actions/workflows/ci.yml/badge.svg)     |
 | [psx/openssl](https://github.com/apioo/psx-openssl)         | ![Status](https://github.com/apioo/psx-openssl/actions/workflows/ci.yml/badge.svg)     |
 | [psx/record](https://github.com/apioo/psx-record)           | ![Status](https://github.com/apioo/psx-record/actions/workflows/ci.yml/badge.svg)      |
 | [psx/sandbox](https://github.com/apioo/psx-sandbox)         | ![Status](https://github.com/apioo/psx-sandbox/actions/workflows/ci.yml/badge.svg)     |
