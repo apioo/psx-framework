@@ -2,202 +2,227 @@
   "links": [
     {
       "rel": "api",
-      "href": "http:\/\/127.0.0.1\/",
+      "href": "http://127.0.0.1/",
       "method": "GET"
     },
     {
       "rel": "routing",
-      "href": "http:\/\/127.0.0.1\/system\/routing",
+      "href": "http://127.0.0.1/system/routing",
       "method": "GET"
     },
     {
       "rel": "client-php",
-      "href": "http:\/\/127.0.0.1\/system\/generator\/client-php",
+      "href": "http://127.0.0.1/system/generator/client-php",
       "method": "POST"
     },
     {
       "rel": "client-typescript",
-      "href": "http:\/\/127.0.0.1\/system\/generator\/client-typescript",
+      "href": "http://127.0.0.1/system/generator/client-typescript",
       "method": "POST"
     },
     {
       "rel": "server-php",
-      "href": "http:\/\/127.0.0.1\/system\/generator\/server-php",
+      "href": "http://127.0.0.1/system/generator/server-php",
       "method": "POST"
     },
     {
       "rel": "server-typescript",
-      "href": "http:\/\/127.0.0.1\/system\/generator\/server-typescript",
+      "href": "http://127.0.0.1/system/generator/server-typescript",
       "method": "POST"
     },
     {
       "rel": "markup-client",
-      "href": "http:\/\/127.0.0.1\/system\/generator\/markup-client",
+      "href": "http://127.0.0.1/system/generator/markup-client",
       "method": "POST"
     },
     {
       "rel": "markup-html",
-      "href": "http:\/\/127.0.0.1\/system\/generator\/markup-html",
+      "href": "http://127.0.0.1/system/generator/markup-html",
       "method": "POST"
     },
     {
       "rel": "markup-markdown",
-      "href": "http:\/\/127.0.0.1\/system\/generator\/markup-markdown",
+      "href": "http://127.0.0.1/system/generator/markup-markdown",
       "method": "POST"
     },
     {
       "rel": "spec-graphql",
-      "href": "http:\/\/127.0.0.1\/system\/generator\/spec-graphql",
+      "href": "http://127.0.0.1/system/generator/spec-graphql",
       "method": "POST"
     },
     {
       "rel": "spec-openapi",
-      "href": "http:\/\/127.0.0.1\/system\/generator\/spec-openapi",
+      "href": "http://127.0.0.1/system/generator/spec-openapi",
       "method": "POST"
     },
     {
       "rel": "spec-openrpc",
-      "href": "http:\/\/127.0.0.1\/system\/generator\/spec-openrpc",
+      "href": "http://127.0.0.1/system/generator/spec-openrpc",
       "method": "POST"
     },
     {
       "rel": "spec-typeapi",
-      "href": "http:\/\/127.0.0.1\/system\/generator\/spec-typeapi",
+      "href": "http://127.0.0.1/system/generator/spec-typeapi",
       "method": "POST"
     },
     {
       "rel": "model-csharp",
-      "href": "http:\/\/127.0.0.1\/system\/generator\/model-csharp",
+      "href": "http://127.0.0.1/system/generator/model-csharp",
       "method": "POST"
     },
     {
       "rel": "model-go",
-      "href": "http:\/\/127.0.0.1\/system\/generator\/model-go",
+      "href": "http://127.0.0.1/system/generator/model-go",
       "method": "POST"
     },
     {
       "rel": "model-graphql",
-      "href": "http:\/\/127.0.0.1\/system\/generator\/model-graphql",
+      "href": "http://127.0.0.1/system/generator/model-graphql",
       "method": "POST"
     },
     {
       "rel": "model-html",
-      "href": "http:\/\/127.0.0.1\/system\/generator\/model-html",
+      "href": "http://127.0.0.1/system/generator/model-html",
       "method": "POST"
     },
     {
       "rel": "model-java",
-      "href": "http:\/\/127.0.0.1\/system\/generator\/model-java",
+      "href": "http://127.0.0.1/system/generator/model-java",
       "method": "POST"
     },
     {
       "rel": "model-jsonschema",
-      "href": "http:\/\/127.0.0.1\/system\/generator\/model-jsonschema",
+      "href": "http://127.0.0.1/system/generator/model-jsonschema",
       "method": "POST"
     },
     {
       "rel": "model-jsonschema-anthropic",
-      "href": "http:\/\/127.0.0.1\/system\/generator\/model-jsonschema-anthropic",
+      "href": "http://127.0.0.1/system/generator/model-jsonschema-anthropic",
       "method": "POST"
     },
     {
       "rel": "model-jsonschema-gemini",
-      "href": "http:\/\/127.0.0.1\/system\/generator\/model-jsonschema-gemini",
+      "href": "http://127.0.0.1/system/generator/model-jsonschema-gemini",
       "method": "POST"
     },
     {
       "rel": "model-jsonschema-openai",
-      "href": "http:\/\/127.0.0.1\/system\/generator\/model-jsonschema-openai",
+      "href": "http://127.0.0.1/system/generator/model-jsonschema-openai",
       "method": "POST"
     },
     {
       "rel": "model-kotlin",
-      "href": "http:\/\/127.0.0.1\/system\/generator\/model-kotlin",
+      "href": "http://127.0.0.1/system/generator/model-kotlin",
       "method": "POST"
     },
     {
       "rel": "model-markdown",
-      "href": "http:\/\/127.0.0.1\/system\/generator\/model-markdown",
+      "href": "http://127.0.0.1/system/generator/model-markdown",
       "method": "POST"
     },
     {
       "rel": "model-php",
-      "href": "http:\/\/127.0.0.1\/system\/generator\/model-php",
+      "href": "http://127.0.0.1/system/generator/model-php",
       "method": "POST"
     },
     {
       "rel": "model-protobuf",
-      "href": "http:\/\/127.0.0.1\/system\/generator\/model-protobuf",
+      "href": "http://127.0.0.1/system/generator/model-protobuf",
       "method": "POST"
     },
     {
       "rel": "model-python",
-      "href": "http:\/\/127.0.0.1\/system\/generator\/model-python",
+      "href": "http://127.0.0.1/system/generator/model-python",
       "method": "POST"
     },
     {
       "rel": "model-ruby",
-      "href": "http:\/\/127.0.0.1\/system\/generator\/model-ruby",
+      "href": "http://127.0.0.1/system/generator/model-ruby",
       "method": "POST"
     },
     {
       "rel": "model-rust",
-      "href": "http:\/\/127.0.0.1\/system\/generator\/model-rust",
+      "href": "http://127.0.0.1/system/generator/model-rust",
       "method": "POST"
     },
     {
       "rel": "model-swift",
-      "href": "http:\/\/127.0.0.1\/system\/generator\/model-swift",
+      "href": "http://127.0.0.1/system/generator/model-swift",
       "method": "POST"
     },
     {
       "rel": "model-typescript",
-      "href": "http:\/\/127.0.0.1\/system\/generator\/model-typescript",
+      "href": "http://127.0.0.1/system/generator/model-typescript",
       "method": "POST"
     },
     {
       "rel": "model-typeschema",
-      "href": "http:\/\/127.0.0.1\/system\/generator\/model-typeschema",
+      "href": "http://127.0.0.1/system/generator/model-typeschema",
       "method": "POST"
     },
     {
       "rel": "model-visualbasic",
-      "href": "http:\/\/127.0.0.1\/system\/generator\/model-visualbasic",
+      "href": "http://127.0.0.1/system/generator/model-visualbasic",
       "method": "POST"
     },
     {
       "rel": "client-csharp",
-      "href": "http:\/\/127.0.0.1\/system\/generator\/client-csharp",
+      "href": "http://127.0.0.1/system/generator/client-csharp",
       "method": "POST"
     },
     {
       "rel": "client-go",
-      "href": "http:\/\/127.0.0.1\/system\/generator\/client-go",
+      "href": "http://127.0.0.1/system/generator/client-go",
       "method": "POST"
     },
     {
       "rel": "client-java",
-      "href": "http:\/\/127.0.0.1\/system\/generator\/client-java",
+      "href": "http://127.0.0.1/system/generator/client-java",
+      "method": "POST"
+    },
+    {
+      "rel": "client-kotlin",
+      "href": "http://127.0.0.1/system/generator/client-kotlin",
       "method": "POST"
     },
     {
       "rel": "client-python",
-      "href": "http:\/\/127.0.0.1\/system\/generator\/client-python",
+      "href": "http://127.0.0.1/system/generator/client-python",
+      "method": "POST"
+    },
+    {
+      "rel": "client-rust",
+      "href": "http://127.0.0.1/system/generator/client-rust",
       "method": "POST"
     },
     {
       "rel": "server-csharp",
-      "href": "http:\/\/127.0.0.1\/system\/generator\/server-csharp",
+      "href": "http://127.0.0.1/system/generator/server-csharp",
+      "method": "POST"
+    },
+    {
+      "rel": "server-go",
+      "href": "http://127.0.0.1/system/generator/server-go",
       "method": "POST"
     },
     {
       "rel": "server-java",
-      "href": "http:\/\/127.0.0.1\/system\/generator\/server-java",
+      "href": "http://127.0.0.1/system/generator/server-java",
+      "method": "POST"
+    },
+    {
+      "rel": "server-kotlin",
+      "href": "http://127.0.0.1/system/generator/server-kotlin",
       "method": "POST"
     },
     {
       "rel": "server-python",
-      "href": "http:\/\/127.0.0.1\/system\/generator\/server-python",
+      "href": "http://127.0.0.1/system/generator/server-python",
+      "method": "POST"
+    },
+    {
+      "rel": "server-rust",
+      "href": "http://127.0.0.1/system/generator/server-rust",
       "method": "POST"
     }
   ]
